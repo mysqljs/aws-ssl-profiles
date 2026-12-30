@@ -1,5 +1,5 @@
 import { test, strict } from 'poku';
-import awsCaBundle, { proxyBundle } from '../../lib/index.js';
+import awsCaBundle, { proxyBundle, govcloudBundle } from '../../lib/index.js';
 
 test('Testing import (ESM)', () => {
   strict(typeof awsCaBundle?.ca?.length === 'number', 'Default import');
@@ -7,5 +7,13 @@ test('Testing import (ESM)', () => {
   strict(
     typeof awsCaBundle.proxyBundle?.ca?.length === 'number',
     '"proxyBundle" from default import'
+  );
+  strict(
+    typeof govcloudBundle?.ca?.length === 'number',
+    '"govcloudBundle" import'
+  );
+  strict(
+    typeof awsCaBundle.govcloudBundle?.ca?.length === 'number',
+    '"govcloudBundle" from default import'
   );
 });

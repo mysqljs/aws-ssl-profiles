@@ -112,12 +112,26 @@ Using **AWS SSL Profiles** with custom `ssl` options:
 
 ### Custom bundles
 
+The default bundle includes all certificates. You can also use a specific bundle:
+
+- `proxyBundle`: CA certificates for [**Amazon RDS Proxy**](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html#rds-proxy-security.tls).
+- `govcloudBundle`: CA certificates for [**AWS GovCloud (US)**](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-rds.html) Regions (`us-gov-east-1` and `us-gov-west-1`).
+
 ```js
 const { proxyBundle } = require('aws-ssl-profiles');
 
 {
   // ...
   ssl: proxyBundle,
+}
+```
+
+```js
+const { govcloudBundle } = require('aws-ssl-profiles');
+
+{
+  // ...
+  ssl: govcloudBundle,
 }
 ```
 
